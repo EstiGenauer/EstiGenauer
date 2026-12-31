@@ -27,7 +27,7 @@ I own the Core system's infrastructure and Git workflow, and work across the Com
 
 **Cloud platform: AWS with Terraform**
 - Built the Core platform as Terraform modules with remote state in S3: VPC, ALB with path-based routing, ECS Fargate (Spot in staging), private encrypted RDS PostgreSQL 16 with SSL enforced, ECR, Secrets Manager, SQS with a dead-letter queue, WAF, and S3 + CloudFront for the React frontend.
-- Kept staging costs down with a NAT instance instead of a NAT Gateway and office-hours schedules that stop NAT, ECS and RDS outside working hours. Fixed NAT forwarding so it survives those restarts.
+- Kept staging costs down with a NAT instance instead of a NAT Gateway and office-hours schedules (EventBridge + Python Lambda) that stop NAT, ECS and RDS outside working hours, so staging scales to zero at night. Fixed NAT forwarding so it survives those restarts.
 - Terraform plans run on pull requests with a read-only IAM role.
 
 **CI/CD: GitHub Actions with OIDC**
@@ -39,17 +39,17 @@ I own the Core system's infrastructure and Git workflow, and work across the Com
 
 **Access, security and containers**
 - Developer database access through SSM port-forwarding tunnels (no public database, no SSH), with a shared DML-only role for the developers of both systems, plus tunnel scripts and setup docs.
-- Runtime secrets flow from Secrets Manager into ECS task definitions. Scoped IAM access to Amazon Bedrock for the Compliance system's AI copilot and OCR.
+- Runtime secrets flow from Secrets Manager (KMS-encrypted) into ECS task definitions. Terraform state is encrypted in S3, and CloudWatch alarms go through SNS to Slack. Scoped IAM access to Amazon Bedrock for the Compliance system's AI copilot and OCR.
 - Audited the Dockerfiles of both APIs and hardened them: secrets only at runtime, one image for every environment, non-root read-only containers with all capabilities dropped, `tini` as PID 1, pinned base-image digests, and faster cold builds (3:08 → 1:53).
 - When a release needs it, I work in the application code too: Alembic migrations, HMAC-signed integration endpoints, and a production startup hotfix.
 
-### Freelance Deployment Projects
-
-- Taking on deployment projects for clients.
-
-### DevOps Engineering Practicum · AWS Infrastructure for SBL · 2026
+### DevOps Infrastructure Project · SBL · 2026
 
 - Designed AWS infrastructure for a SaaS platform: reusable Terraform modules, CodePipeline/CodeBuild CI/CD, and CloudWatch/Grafana monitoring. Details below.
+
+### Private Tutor · Mathematics & Computer Science · 2023 – Present
+
+- Teach high school students C#, OOP and advanced mathematics.
 
 ---
 
@@ -57,16 +57,17 @@ I own the Core system's infrastructure and Git workflow, and work across the Com
 
 | Category | Technologies |
 |-----------|--------------|
-| ☁️ Cloud | AWS (ECS Fargate, ECR, ALB, VPC, RDS, S3, CloudFront, SQS, IAM, Secrets Manager, Systems Manager, WAF, CloudWatch, EC2, Bedrock) |
+| ☁️ Cloud | AWS (ECS Fargate, ECR, ALB, VPC, RDS, S3, CloudFront, Lambda, EventBridge, SQS, IAM, Secrets Manager, KMS, Systems Manager, WAF, CloudWatch, SNS, EC2, Bedrock) |
 | 🏗 Infrastructure as Code | Terraform (Modules, Remote State in S3, Environments, PR plans) |
 | ☸️ Containers & Orchestration | Docker, Docker Compose, Kubernetes, Helm |
-| 🚀 CI/CD | GitHub Actions (OIDC, Environments, trunk-based CD), Argo CD, AWS CodePipeline, AWS CodeBuild, Azure DevOps |
+| 🚀 CI/CD | GitHub Actions (OIDC, Environments, trunk-based CD), Argo CD, AWS CodePipeline, AWS CodeBuild, Azure DevOps, Nexus |
 | 📊 Monitoring & Observability | Prometheus, Grafana, Loki, Promtail, Alertmanager, CloudWatch |
-| 🔐 Security | IAM, Least Privilege, OIDC, Secrets Management, SSM tunnels, WAF, Trivy, TruffleHog |
-| 🐧 Operating Systems | Linux |
+| 🔐 Security | IAM, Least Privilege, OIDC, Secrets Manager, KMS, SSM tunnels, WAF, Trivy, TruffleHog |
+| 🐧 OS & Virtualization | Linux (Ubuntu), VMware ESXi, Hyper-V |
 | 💾 Databases | PostgreSQL, Amazon RDS, Alembic migrations |
 | 🔧 Version Control | Git, GitHub |
-| 💻 Programming | Python, Java, C#, JavaScript, TypeScript |
+| 💻 Programming & Scripting | Python, Bash, PowerShell, SQL, C#, Java, JavaScript, TypeScript |
+| 🤖 AI Tools | Claude Code, Cursor (AI-assisted IaC and troubleshooting), AWS Bedrock |
 
 ---
 
@@ -140,25 +141,32 @@ React + TypeScript · .NET Web API · PostgreSQL · Docker · Kubernetes · Helm
 ✅ Monitoring and logging infrastructure  
 ✅ Infrastructure automation  
 
-## 🌍 Translator Platform
+## 🌍 Translation Platform on Kubernetes
 
-[View Repository](https://github.com/EstiGenauer/app-translator)
+[View Repository](https://github.com/EstiGenauer/app-translator) · [See My Work](https://estigenauer.github.io/MyWeb1/)
 
-A containerized microservices-based translation application.
+A multi-service translation application (Nginx, Node.js, LibreTranslate, PostgreSQL), containerized with Docker and deployed to a multi-node Kubernetes cluster on Ubuntu with Helm and Argo CD (GitOps). AWS infrastructure in Terraform (S3, CloudFront, EC2, IAM/OIDC) with GitHub Actions CI/CD.
 
 ### Technologies
 
-Node.js · PostgreSQL · Docker · Kubernetes · Helm · LibreTranslate
+Node.js · PostgreSQL · Docker · Kubernetes · Helm · Argo CD · Terraform · AWS · LibreTranslate
 
 ### Implemented
 
 ✅ Dockerized services  
 ✅ Kubernetes deployments  
 ✅ Helm-based configuration management  
+✅ GitOps delivery with Argo CD  
 ✅ Service communication architecture  
 ✅ CI/CD automation workflows  
 
 ---
+
+# 🎓 Education & Certifications
+
+- **Technology Systems Management – DevOps Track** · 2024 – 2026 · Practical Engineer (MAHAT), Industrial Engineering & Management
+- **Certifications:** AWS Certified Cloud Practitioner · ISTQB · Business Automation (n8n)
+- **Pninei Chein High School** · Full Bagrut with honors: Computer Science (10 units), Mathematics (5 units), English (5 units)
 
 # 📚 Currently Learning
 
